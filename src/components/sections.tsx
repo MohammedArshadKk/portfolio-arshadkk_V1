@@ -10,7 +10,9 @@ function CuriosityCard() {
     <div className="curiosity-card">
       <CodeXml aria-hidden strokeWidth={1.8} />
       <strong>
-        He’s a <span>curious</span> developer.
+        He is
+        <br />
+        <span>curious</span>.
       </strong>
     </div>
   );
@@ -141,7 +143,7 @@ function Socials() {
 
 export function Featured({ index = false }: { index?: boolean }) {
   return (
-    <section className="frame block">
+    <section className="frame block" id={index ? undefined : "projects"} tabIndex={-1}>
       <Lead
         title="Featured projects"
         main={index}

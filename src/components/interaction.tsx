@@ -16,6 +16,12 @@ import {
 } from "motion/react";
 import type Lenis from "lenis";
 
+let anchorScrollUntil = 0;
+
+function lockScrollSpy(ms = 1300) {
+  anchorScrollUntil = Date.now() + ms;
+}
+
 export function ScrollEngine() {
   const path = usePathname();
   useEffect(() => {
@@ -31,6 +37,9 @@ export function ScrollEngine() {
         engine = new Lenis({ autoRaf: true, duration: 1, smoothWheel: true, syncTouch: false });
       }
     }
+    function unlock() {
+      anchorScrollUntil = 0;
+    }
     function onClick(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -43,25 +52,33 @@ export function ScrollEngine() {
         return;
       const a = event.target.closest("a");
       if (!a || a.origin !== location.origin || a.pathname !== location.pathname || !a.hash) return;
-      const target = document.getElementById(a.hash.slice(1));
+      const id = a.hash.slice(1);
+      const target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
-      if (location.hash !== a.hash) history.pushState(null, "", a.hash);
+      const nextUrl = id === "top" ? `${location.pathname}${location.search}` : a.hash;
+      if ((location.hash || "") !== (id === "top" ? "" : a.hash)) {
+        history.pushState(null, "", nextUrl);
+      }
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lockScrollSpy(reduced ? 150 : 1250);
+      window.dispatchEvent(new CustomEvent("section-navigate", { detail: id }));
       target.focus({ preventScroll: true });
       if (engine) engine.scrollTo(target, { duration: 1.15 });
-      else
-        target.scrollIntoView({
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        });
+      else target.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
     }
     sync();
     preference.addEventListener("change", sync);
     document.addEventListener("click", onClick);
+    window.addEventListener("wheel", unlock, { passive: true });
+    window.addEventListener("touchstart", unlock, { passive: true });
     return () => {
       disposed = true;
       engine?.destroy();
       preference.removeEventListener("change", sync);
       document.removeEventListener("click", onClick);
+      window.removeEventListener("wheel", unlock);
+      window.removeEventListener("touchstart", unlock);
     };
   }, [path]);
   return null;
@@ -71,13 +88,17 @@ const links = [
   ["/", "Home"],
   ["/about", "About"],
   ["/projects", "Projects"],
-  ["/blogs", "Notes"],
 ];
+
+const HOME_SECTIONS: readonly string[] = ["about", "projects", "contact"];
+const ABOUT_SECTIONS: readonly string[] = ["contact"];
 
 export function Navigation() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [scrollState, setScrollState] = useState({ path: "", section: "" });
+  const activeSection = scrollState.path === path ? scrollState.section : "";
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -105,6 +126,111 @@ export function Navigation() {
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (path !== "/" && path !== "/about") return;
+    const sectionIds = path === "/" ? HOME_SECTIONS : ABOUT_SECTIONS;
+    let raf = 0;
+    let urlTimer: ReturnType<typeof setTimeout> | undefined;
+    let hasScrolled = false;
+
+    function detectSection() {
+      const triggerY = Math.min(window.innerHeight * 0.35, 300);
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          current = id;
+        }
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        const contact = document.getElementById("contact");
+        if (contact) current = "contact";
+      }
+      return current;
+    }
+
+    function syncUrl(section: string) {
+      if (path !== "/") return;
+      const targetHash = section ? `#${section}` : "";
+      if (location.hash === targetHash) return;
+      const nextUrl = `${location.pathname}${location.search}${targetHash}`;
+      try {
+        history.replaceState(null, "", nextUrl);
+      } catch {}
+    }
+
+    function update(allowUrlUpdate: boolean) {
+      if (Date.now() < anchorScrollUntil) return;
+      const current = detectSection();
+      setScrollState((prev) =>
+        prev.path === path && prev.section === current ? prev : { path, section: current },
+      );
+      if (allowUrlUpdate && path === "/") {
+        clearTimeout(urlTimer);
+        urlTimer = setTimeout(() => {
+          if (Date.now() >= anchorScrollUntil) syncUrl(current);
+        }, 120);
+      }
+    }
+
+    function onScroll() {
+      hasScrolled = true;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        update(hasScrolled);
+      });
+    }
+
+    function onSectionNavigate(event: Event) {
+      const id = (event as CustomEvent<string>).detail;
+      clearTimeout(urlTimer);
+      const section = id === "top" || id === "services" ? "" : id;
+      setScrollState({ path, section });
+    }
+
+    function onHashChange() {
+      const id = location.hash.slice(1);
+      if (sectionIds.includes(id)) {
+        setScrollState({ path, section: id });
+      } else if (!id || id === "top" || id === "services") {
+        setScrollState({ path, section: "" });
+      }
+    }
+
+    // Respect initial deep-link hash without overwriting it before the user scrolls.
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (location.hash) onHashChange();
+      else update(false);
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("section-navigate", onSectionNavigate);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(urlTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("section-navigate", onSectionNavigate);
+    };
+  }, [path]);
+
+  function getAriaCurrent(href: string): "page" | "location" | undefined {
+    if (path === "/") {
+      if (activeSection === "about") return href === "/about" ? "location" : undefined;
+      if (activeSection === "projects") return href === "/projects" ? "location" : undefined;
+      if (activeSection === "contact") return undefined;
+      return href === "/" ? "page" : undefined;
+    }
+    if (path === "/about" && activeSection === "contact") return undefined;
+    return path === href || (href !== "/" && path.startsWith(href + "/")) ? "page" : undefined;
+  }
+
   return (
     <nav
       ref={nav}
@@ -145,15 +271,19 @@ export function Navigation() {
       </div>
       <div id="links" className="links" onClick={() => setOpen(false)}>
         {links.map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}
-          >
+          <Link key={href} href={href} aria-current={getAriaCurrent(href)}>
             <span data-copy={label}>{label}</span>
           </Link>
         ))}
-        <a href={path === "/" || path === "/about" ? "#contact" : "/#contact"} className="contact-link">
+        <a
+          href={path === "/" || path === "/about" ? "#contact" : "/#contact"}
+          className="contact-link"
+          aria-current={
+            (path === "/" || path === "/about") && activeSection === "contact"
+              ? "location"
+              : undefined
+          }
+        >
           Contact <ArrowUpRight size={16} />
         </a>
       </div>

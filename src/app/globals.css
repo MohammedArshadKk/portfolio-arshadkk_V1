@@ -17,7 +17,7 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #19191b;
+  --paper: #1a1a1b;
   --ink: #fdfdfa;
   --body: #d0d0ce;
   --layer: #2a2a2c;
@@ -53,10 +53,30 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("/grain.svg");
+  background: url("/grain.png") repeat;
+  background-size: 256px 256px;
+  image-rendering: pixelated;
   pointer-events: none;
-  z-index: 10;
-  opacity: 0.065;
+  z-index: 0;
+  opacity: 0.03;
+  transition: opacity 0.3s;
+}
+:root[data-theme="dark"] body::before {
+  inset: -128px;
+  opacity: 0.1;
+  will-change: transform;
+  animation: grain 2s steps(1) infinite;
+}
+@media (max-width: 809px) {
+  :root[data-theme="dark"] body::before {
+    opacity: 0.08;
+    animation-duration: 2.5s;
+  }
+}
+main,
+footer {
+  position: relative;
+  z-index: 1;
 }
 main {
   overflow: clip;
@@ -199,7 +219,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 516px;
+  width: 452px;
   font-size: 15px;
   font-weight: 420;
   transition:
@@ -225,6 +245,7 @@ h3 {
 .links > a:not(.contact-link) {
   line-height: 24px;
   overflow: hidden;
+  transition: color 0.3s var(--ease);
 }
 .links span {
   display: block;
@@ -238,8 +259,13 @@ h3 {
   left: 0;
   color: var(--accent);
 }
-.links a[aria-current] {
+.links a:not(.contact-link)[aria-current] {
   color: var(--accent);
+}
+.contact-link[aria-current] {
+  background: var(--accent);
+  color: var(--contrast);
+  border-color: var(--accent);
 }
 .links a:hover span {
   transform: translateY(-100%);
@@ -389,7 +415,7 @@ h3 {
   text-transform: uppercase;
 }
 .curiosity-card span {
-  display: block;
+  display: inline-block;
   width: fit-content;
   position: relative;
 }
@@ -1046,6 +1072,38 @@ footer a:hover {
   48%,
   89% {
     transform: translateY(0);
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-64px, 41px);
+  }
+  20% {
+    transform: translate(83px, -57px);
+  }
+  30% {
+    transform: translate(-39px, -91px);
+  }
+  40% {
+    transform: translate(52px, 76px);
+  }
+  50% {
+    transform: translate(-107px, 23px);
+  }
+  60% {
+    transform: translate(31px, -84px);
+  }
+  70% {
+    transform: translate(-73px, 95px);
+  }
+  80% {
+    transform: translate(97px, 18px);
+  }
+  90% {
+    transform: translate(-19px, -46px);
   }
 }
 @keyframes rise {
