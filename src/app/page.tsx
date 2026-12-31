@@ -1,4 +1,5 @@
-import { Contact, Featured, Intro, Journal, Lead, PublishedPackage } from "@/components/sections";
+import { Contact, Featured, Intro, Journal, Lead } from "@/components/sections";
+import { PublishedPackage } from "@/components/published-package";
 import { Accordion, Counter } from "@/components/interaction";
 import { skills } from "@/content";
 import { Blocks, Radio, Smartphone, Zap } from "lucide-react";
@@ -7,6 +8,7 @@ export default function Home() {
   return (
     <>
       <Intro />
+      <PublishedPackage />
       <Featured />
       <section className="frame block">
         <Lead title="Engineering impact" />
@@ -62,7 +64,6 @@ export default function Home() {
         />
         <Accordion rows={skills} />
       </section>
-      <PublishedPackage />
       <Journal />
       <Contact />
     </>

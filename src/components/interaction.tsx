@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { Children, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, ChevronDown, CircleCheck, Menu, Moon, Sun, X } from "lucide-react";
 import {
   animate,
   motion,
   useInView,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -90,7 +91,7 @@ const links = [
   ["/projects", "Projects"],
 ];
 
-const HOME_SECTIONS: readonly string[] = ["about", "projects", "contact"];
+const HOME_SECTIONS: readonly string[] = ["about", "package", "projects", "contact"];
 const ABOUT_SECTIONS: readonly string[] = ["contact"];
 
 export function Navigation() {
@@ -223,7 +224,9 @@ export function Navigation() {
   function getAriaCurrent(href: string): "page" | "location" | undefined {
     if (path === "/") {
       if (activeSection === "about") return href === "/about" ? "location" : undefined;
-      if (activeSection === "projects") return href === "/projects" ? "location" : undefined;
+      if (activeSection === "package" || activeSection === "projects") {
+        return href === "/projects" ? "location" : undefined;
+      }
       if (activeSection === "contact") return undefined;
       return href === "/" ? "page" : undefined;
     }
@@ -315,16 +318,20 @@ const spring = { stiffness: 500, damping: 60, mass: 1 };
 export function IntroTrack({
   children,
   portrait,
+  services,
   about,
 }: {
   children: ReactNode;
   portrait: ReactNode;
+  services: ReactNode;
   about: ReactNode;
 }) {
-  const track = useRef<HTMLDivElement>(null);
-  // The measured track ends at the top of About, independently of its content height.
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end start"] });
-  const progress = useSpring(scrollYProgress, spring);
+  // Hold the back of the card through all five steps, regardless of their scroll distance.
+  const chapter = useRef<HTMLDivElement>(null);
+  const enter = useScroll({ target: chapter, offset: ["start end", "start start"] });
+  const leave = useScroll({ target: chapter, offset: ["end end", "end start"] });
+  const turns = useTransform(() => (enter.scrollYProgress.get() + leave.scrollYProgress.get()) / 2);
+  const progress = useSpring(turns, spring);
   const stops = [0, 0.5, 0.9];
   const x = useTransform(progress, stops, ["0%", "100%", "100%"]);
   const rotateY = useTransform(progress, stops, [0, 150, 340]);
@@ -332,7 +339,7 @@ export function IntroTrack({
   const scale = useTransform(progress, stops, [1, 0.9, 1]);
   return (
     <div className="intro">
-      <div className="intro-track" ref={track}>
+      <div className="intro-track">
         <div className="portrait-rail">
           <div className="stage">
             <motion.div
@@ -344,6 +351,7 @@ export function IntroTrack({
           </div>
         </div>
         {children}
+        <div ref={chapter}>{services}</div>
       </div>
       {about}
     </div>
@@ -377,17 +385,24 @@ export function StackCard({
   );
 }
 
+function useChapterEntry() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "start 25%"] });
+  return { ref, progress: scrollYProgress };
+}
+
 export function Biography({ children }: { children: ReactNode }) {
-  const wrapper = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: wrapper, offset: ["start start", "end end"] });
-  const progress = useSpring(scrollYProgress, spring);
-  const y = useTransform(
-    progress,
-    [0, 0.13, 0.28, 0.46, 0.6, 0.79, 0.94, 1],
-    ["0%", "0%", "-100%", "-100%", "-200%", "-200%", "-300%", "-300%"],
+  const experience = useChapterEntry();
+  const services = useChapterEntry();
+  const education = useChapterEntry();
+  const refs = [null, experience.ref, services.ref, education.ref];
+  const chapter = useTransform(
+    () => experience.progress.get() + services.progress.get() + education.progress.get(),
   );
+  const progress = useSpring(chapter, spring);
+  const y = useTransform(progress, (value) => `${-100 * value}%`);
   return (
-    <div ref={wrapper} className="frame biography">
+    <div className="frame biography">
       <aside aria-hidden>
         <div className="bio-window">
           <motion.div className="bio-strip" style={{ y }}>
@@ -405,7 +420,11 @@ export function Biography({ children }: { children: ReactNode }) {
           </motion.div>
         </div>
       </aside>
-      <div>{children}</div>
+      <div>
+        {Children.map(children, (child, index) => (
+          <div ref={refs[index]}>{child}</div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -437,26 +456,125 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
   );
 }
 
+export function CapabilitySequence({ rows, children }: { rows: string[][]; children: ReactNode }) {
+  const track = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number>();
+  const entered = useInView(stage, { once: true, amount: 0.3 });
+  const step = useRef(0);
+  const selectionY = useRef<number | null>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    const section = track.current!;
+    const panel = stage.current!;
+    const lists = Array.from(panel.querySelectorAll("ul"));
+    const headings = Array.from(panel.querySelectorAll("h3"));
+    // Reserve the tallest checklist, so wrapping and changing rows never move the scroll boundary.
+    function measure() {
+      const height = Math.max(...lists.map((list) => list.offsetHeight));
+      const headers = headings.reduce((sum, heading) => sum + heading.getBoundingClientRect().height + 1, 0);
+      panel.style.setProperty("--list-height", `${height}px`);
+      panel.style.setProperty("--accordion-height", `${headers + height}px`);
+      section.toggleAttribute("data-static", panel.offsetHeight > window.innerHeight + 1);
+    }
+    const observer = new ResizeObserver(measure);
+    [...lists, ...headings].forEach((element) => observer.observe(element));
+    observer.observe(panel);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    // A focus scroll can be delivered a frame after a click. Keep the explicit selection.
+    const manual = selectionY.current === window.scrollY;
+    selectionY.current = null;
+    // The first row is already open on arrival. Switch halfway to each following row.
+    const next = Math.round(progress * (rows.length - 1));
+    if (next === step.current) return;
+    if (!track.current || !stage.current || track.current.offsetHeight <= stage.current.offsetHeight) return;
+    step.current = next;
+    if (!manual) setActive(next);
+  });
+
+  return (
+    <section className="capability-track" ref={track}>
+      <div className="capability-stage" ref={stage}>
+        {children}
+        <AccordionRows
+          rows={rows}
+          active={active ?? (entered ? 0 : -1)}
+          onChange={(index) => {
+            selectionY.current = window.scrollY;
+            setActive(index);
+          }}
+          checklist
+        />
+      </div>
+    </section>
+  );
+}
+
 export function Accordion({ rows }: { rows: string[][] }) {
   const [active, setActive] = useState(-1);
+  return <AccordionRows rows={rows} active={active} onChange={setActive} />;
+}
+
+function AccordionRows({
+  rows,
+  active,
+  onChange,
+  checklist = false,
+}: {
+  rows: string[][];
+  active: number;
+  onChange: (index: number) => void;
+  checklist?: boolean;
+}) {
+  const id = useId();
   return (
     <div className="accordion">
-      {rows.map(([title, body], i) => (
-        <div key={title} className="row">
-          <h3>
-            <button aria-expanded={active === i} onClick={() => setActive(active === i ? -1 : i)}>
-              <span>{i + 1}.</span>
-              {title}
-              <ChevronDown size={23} strokeWidth={1.6} />
-            </button>
-          </h3>
-          <div className="answer" aria-hidden={active !== i}>
-            <div>
-              <p>{body}</p>
+      {rows.map(([title, ...items], index) => {
+        const expanded = index === active;
+        const panelId = `${id}-panel-${index}`;
+        return (
+          <div key={title} className="row">
+            <h3>
+              <button
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onClick={() => onChange(expanded ? -1 : index)}
+              >
+                <span>{index + 1}.</span>
+                {title}
+                <ChevronDown size={23} strokeWidth={1.6} aria-hidden />
+              </button>
+            </h3>
+            <div className="answer" id={panelId} aria-hidden={!expanded}>
+              <div>
+                {checklist ? (
+                  <div className="checklist">
+                    <ul>
+                      {items.map((item) => (
+                        <li key={item}>
+                          <CircleCheck size={18} strokeWidth={1.6} aria-hidden />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <p>{items[0]}</p>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

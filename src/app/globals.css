@@ -446,6 +446,7 @@ h3 {
     width: min(100%, 260px);
     aspect-ratio: 5/7;
     justify-self: center;
+    margin: var(--spacing) auto 0;
   }
 }
 .hello {
@@ -601,23 +602,8 @@ footer a {
 .detail .actions {
   justify-content: center;
 }
-.published {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  align-items: start;
-  gap: 70px;
-}
-.published > div:last-child {
-  display: grid;
-  justify-items: start;
-  gap: 18px;
-}
-.published h3,
 .detail h1 {
   overflow-wrap: anywhere;
-}
-.published h3 {
-  text-transform: none;
 }
 .estimate {
   display: flex;
@@ -647,7 +633,7 @@ footer a {
 .row button span {
   align-self: start;
 }
-.row svg {
+.row button svg {
   margin-left: auto;
   transition: transform 0.45s var(--ease);
 }
@@ -951,7 +937,7 @@ footer a:hover {
   place-items: center;
   grid-area: 1/2;
 }
-.biography section {
+.biography section:not(.capability-track) {
   min-height: 90svh;
   display: flex;
   flex-direction: column;
@@ -1355,9 +1341,6 @@ footer a:hover {
     width: 100%;
     gap: 30px;
   }
-  .published {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .socials {
     gap: 12px;
     font-size: 14px;
@@ -1448,7 +1431,7 @@ footer a:hover {
     height: auto;
     padding-top: 130px;
   }
-  .biography section {
+  .biography section:not(.capability-track) {
     min-height: 0;
     padding-block: 55px;
   }
@@ -1596,5 +1579,146 @@ footer a:hover {
   }
   .faq h2 {
     font-size: 43px;
+  }
+}
+
+/* Pin only the content. The extra distance gives each checklist a turn. */
+.capability-track {
+  /* Don't let a moving, focused button pull the page into another scroll step. */
+  overflow-anchor: none;
+}
+.capability-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2.5svh, 28px);
+  min-height: 100svh;
+  padding-block: 100px 40px;
+}
+.capability-stage .lead {
+  gap: 12px;
+}
+.capability-stage .accordion {
+  min-height: var(--accordion-height);
+}
+.capability-stage .row button {
+  padding-block: clamp(10px, 1.7svh, 18px);
+  transition-duration: 180ms;
+}
+.capability-stage .row h3 {
+  font-size: clamp(23px, 3.5svh, 32px);
+}
+.capability-stage .row button svg {
+  color: var(--ink);
+  transition-duration: 280ms;
+}
+.capability-stage .answer {
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.checklist {
+  min-height: var(--list-height);
+}
+.checklist ul {
+  display: grid;
+  gap: clamp(9px, 1.6svh, 20px);
+  list-style: none;
+  padding: 5px 0 20px;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.4;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 100ms ease-out, transform 100ms ease-out;
+}
+.checklist svg {
+  margin-top: 0.16em;
+  color: var(--accent);
+}
+.answer[aria-hidden="false"] li {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 180ms ease-out, transform 220ms var(--ease);
+}
+.answer[aria-hidden="false"] li:nth-child(2) {
+  transition-delay: 25ms;
+}
+.answer[aria-hidden="false"] li:nth-child(3) {
+  transition-delay: 50ms;
+}
+.answer[aria-hidden="false"] li:nth-child(4) {
+  transition-delay: 75ms;
+}
+.answer[aria-hidden="false"] li:nth-child(5) {
+  transition-delay: 100ms;
+}
+@media (min-width: 810px) and (min-height: 651px) and (prefers-reduced-motion: no-preference) {
+  #services .capability-track {
+    width: min(53%, 600px);
+  }
+}
+@media (max-width: 809px), (max-height: 850px) {
+  .capability-stage {
+    padding-block: 88px 28px;
+    gap: 14px;
+  }
+  .capability-stage .lead {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .capability-stage h2 {
+    font-size: clamp(36px, 6svh, 48px);
+  }
+  .capability-stage .row h3 {
+    font-size: clamp(21px, 3.4svh, 26px);
+  }
+  .capability-stage .row button {
+    padding-block: 10px;
+  }
+  .checklist ul {
+    gap: 10px;
+    padding-bottom: 15px;
+  }
+}
+@media (max-width: 809px) {
+  .capability-stage {
+    padding-bottom: 56px;
+  }
+}
+@media (max-height: 740px) {
+  .capability-stage {
+    gap: 10px;
+  }
+  .capability-stage .row button {
+    padding-block: 8px;
+  }
+  .capability-stage .lead,
+  .checklist li {
+    font-size: 15px;
+  }
+  .checklist ul {
+    gap: 7px;
+    padding-block: 2px 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .capability-track:not([data-static]) .capability-stage {
+    position: sticky;
+    top: 0;
+  }
+  .capability-track:not([data-static])::after {
+    content: "";
+    display: block;
+    /* Four transitions at roughly one wheel notch each, independent of screen height. */
+    height: 432px;
+  }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .capability-track:not([data-static])::after {
+    height: clamp(600px, 90svh, 900px);
   }
 }

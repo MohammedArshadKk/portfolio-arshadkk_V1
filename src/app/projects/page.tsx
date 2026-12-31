@@ -1,4 +1,5 @@
-import { Cards, Featured, Lead, PublishedPackage } from "@/components/sections";
+import { Cards, Featured, Lead } from "@/components/sections";
+import { PublishedPackage } from "@/components/published-package";
 import { projects } from "@/content";
 
 export const metadata = {
@@ -10,12 +11,12 @@ export const metadata = {
 export default function Projects() {
   return (
     <>
+      <PublishedPackage />
       <Featured index />
       <section className="frame block related">
         <Lead title="More projects" />
         <Cards entries={projects.slice(4)} group="projects" />
       </section>
-      <PublishedPackage />
     </>
   );
 }

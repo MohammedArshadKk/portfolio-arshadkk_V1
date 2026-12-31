@@ -1,5 +1,9 @@
 # Portfolio artwork
 
+## Published package
+
+The sign-in illustration uses the [Microsoft Entra ID icon](https://commons.wikimedia.org/wiki/File:Microsoft_Entra_ID_color_icon.svg) and the [Flutter logo from Devicon](https://github.com/devicons/devicon/blob/master/icons/flutter/flutter-original.svg). Both SVGs are stored locally. The wave paths and animation are part of the portfolio.
+
 ## public/images/arshad-portrait.webp
 
 Arshad supplied the black-shirt portrait. It was encoded as WebP at the original 1060 × 1484 resolution. The reverse card uses live text and a CSS gradient based on the portrait background. The remaining illustrations were created with the built-in ImageGen tool.

@@ -46,9 +46,7 @@ export default function About() {
             <More href="/projects">Explore projects</More>
           </div>
         </section>
-        <section>
-          <Services />
-        </section>
+        <Services />
         <section>
           <Lead title="Education" />
           {education.map(([degree, school, period, detail]) => (

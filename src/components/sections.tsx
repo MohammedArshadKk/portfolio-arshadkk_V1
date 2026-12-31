@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, CodeXml, Hand, MoveDown } from "lucide-react";
-import { posts, profile, projects, services, plugin, type Story } from "@/content";
-import { Accordion, Counter, IntroTrack, StackCard } from "./interaction";
+import { posts, profile, projects, services, capabilities, type Story } from "@/content";
+import { SignInArtwork } from "./published-package";
+import { CapabilitySequence, Counter, IntroTrack, StackCard } from "./interaction";
 import { Inquiry } from "./contact";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -62,13 +63,12 @@ export function Lead({ title, text, main = false }: { title: string; text?: stri
 
 export function Services() {
   return (
-    <>
+    <CapabilitySequence rows={capabilities}>
       <Lead
         title="What I build"
-        text="My work spans data modeling, API design, device integration and deployment."
+        text="I build software end to end, from understanding the problem to shipping a solution people can use."
       />
-      <Accordion rows={services} />
-    </>
+    </CapabilitySequence>
   );
 }
 
@@ -76,7 +76,11 @@ function AboutChapter() {
   return (
     <section className="chapter frame" id="about">
       <div>
-        <Lead title="About me" text={profile.bio} />
+        <div className="lead">
+          <h2>About me</h2>
+          <p>{profile.bio}</p>
+          <p>{profile.stack}</p>
+        </div>
         <div className="stats">
           <div>
             <Counter value={2} />
@@ -105,7 +109,16 @@ function AboutChapter() {
 
 export function Intro() {
   return (
-    <IntroTrack portrait={<Portrait flip />} about={<AboutChapter />}>
+    <IntroTrack
+      portrait={<Portrait flip />}
+      services={
+        <div className="frame" id="services" tabIndex={-1}>
+          <CuriosityCard />
+          <Services />
+        </div>
+      }
+      about={<AboutChapter />}
+    >
       <section className="hero frame" aria-label="Introduction">
         <h1>
           <span className="left">
@@ -117,12 +130,6 @@ export function Intro() {
         <a href="#services" className="explore">
           <MoveDown size={19} strokeWidth={1.5} /> Scroll to explore
         </a>
-      </section>
-      <section id="services" className="chapter frame" tabIndex={-1}>
-        <div>
-          <CuriosityCard />
-          <Services />
-        </div>
       </section>
     </IntroTrack>
   );
@@ -220,22 +227,6 @@ export function Cards({
   );
 }
 
-export function PublishedPackage() {
-  return (
-    <section className="frame block published">
-      <Lead title="Published package" />
-      <div>
-        <span className="tag">{plugin.category}</span>
-        <h3>{plugin.title}</h3>
-        <p>
-          {plugin.summary} {plugin.sections[0][1]}
-        </p>
-        <More href="/projects/msal-auth">Package details</More>
-      </div>
-    </section>
-  );
-}
-
 export function Journal() {
   return (
     <section className="frame block">
@@ -306,15 +297,19 @@ export function StoryPage({ entry, group }: { entry: Story; group: Group }) {
             ))}
           </ul>
         )}
-        <div className="cover">
-          <Image
-            src={`/images/${entry.image}.webp`}
-            fill
-            sizes="(min-width: 1100px) 1000px, 95vw"
-            preload
-            alt={entry.alt}
-          />
-        </div>
+        {entry.image === "msal" ? (
+          <SignInArtwork />
+        ) : (
+          <div className="cover">
+            <Image
+              src={`/images/${entry.image}.webp`}
+              fill
+              sizes="(min-width: 1100px) 1000px, 95vw"
+              preload
+              alt={entry.alt}
+            />
+          </div>
+        )}
         {entry.sections.map(([title, body]) => (
           <section key={title}>
             <h2>{title}</h2>

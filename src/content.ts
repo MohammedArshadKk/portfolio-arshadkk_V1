@@ -7,7 +7,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/arshad-kk1",
   leetcode: "https://leetcode.com/u/arshad_kk/",
   intro: "I work backward from your goal, pinpoint the problem, then design and build the system end to end.",
-  bio: "I’m Mohammed Arshad KK, a software development engineer with two years of experience. At Liquidlab Infosystems, I’ve worked on everything from payroll automation to RFID systems at Bengaluru International Airport.",
+  bio: "I’m Arshad, a software engineer driven by curiosity. I like to understand how people work, why they do things a certain way, and what could be simpler.",
+  stack: "For the past two years, I’ve built software products end to end, from Flutter interfaces to Node.js APIs. I use PostgreSQL and MongoDB for data, WebSockets for real-time updates, and Docker to deploy on AWS.",
 };
 
 export const job = {
@@ -36,20 +37,48 @@ export const education = [
 export const services = [
   [
     "Backend engineering",
-    "I build Node.js and Express APIs, model data in MongoDB and PostgreSQL, and use Redis and BullMQ to process orders and payment events asynchronously.",
+    "Build scalable backend services and APIs",
+    "Design databases and optimize queries",
+    "Secure accounts with role-based access",
+    "Process payments and background jobs",
+    "Build and integrate custom CRM software",
   ],
   [
     "Web & mobile apps",
-    "I build Flutter apps for Android and iOS. For a self-hosted Mattermost platform, I also extended the React web client and React Native app.",
+    "Create web apps and dashboards",
+    "Build cross-platform iOS and Android apps",
+    "Integrate sign-in, payments and APIs",
+    "Sync data and send push notifications",
+    "Deliver over-the-air (OTA) app updates",
   ],
   [
     "Real-time systems & IoT",
-    "I connect RFID readers, parking kiosks and operator tablets using MQTT, WebSockets, WebRTC signaling and native device integrations.",
+    "Track assets and control access with RFID",
+    "Connect mobile apps to Bluetooth devices",
+    "Link POS terminals, scanners and printers",
+    "Sync sales and customer data with CRMs",
+    "Stream sensor data and trigger live alerts",
   ],
   [
     "Cloud & app releases",
-    "I set up Docker and CI/CD pipelines for AWS deployments with EC2, S3 and Nginx. I also manage releases on Google Play and the Apple App Store.",
+    "Package services in Docker containers",
+    "Deploy APIs and web apps to AWS",
+    "Set up cloud storage and secure uploads",
+    "Automate builds and releases with CI/CD",
+    "Manage iOS and Android store releases",
   ],
+];
+
+export const capabilities = [
+  [
+    "Product engineering",
+    "Identify what slows users down",
+    "Define the product and prioritize features",
+    "Design the system and its data flows",
+    "Automate repetitive business tasks",
+    "Build and launch the product end to end",
+  ],
+  ...services,
 ];
 
 export const skills = [
@@ -318,23 +347,27 @@ export const projects: Story[] = [
   },
 ];
 
-export const plugin: Story = {
+export const plugin = {
   slug: "msal-auth",
   title: "msal_auth_plugin",
   category: "Open source · v1.0.2",
-  image: "notes",
-  alt: "Interface sketches on a desk",
+  image: "msal",
+  alt: "Flutter connected to Microsoft Entra ID",
   summary:
-    "I created and published a Flutter plugin for Microsoft Entra ID (Azure AD) sign-in on Android and iOS.",
+    "I built this open-source plugin so Flutter developers can add single-tenant Microsoft Entra ID (Azure AD) sign-in to Android and iOS apps.",
   tools: ["Flutter", "Microsoft Entra ID", "MSAL", "Android", "iOS"],
   links: [["View on pub.dev", "https://pub.dev/packages/msal_auth_plugin"]],
   sections: [
     [
-      "Enterprise sign-in",
-      "The plugin supports single-tenant authentication for Flutter apps. Developers can integrate Microsoft Authenticator, cache tokens and refresh them interactively or silently.",
+      "One organization, two platforms",
+      "For an internal app, developers can configure sign-in for one organization’s Microsoft Entra tenant. The plugin gives Flutter apps a shared Dart API backed by the native Microsoft Authentication Library (MSAL) on Android and iOS.",
+    ],
+    [
+      "Sign in once, stay connected",
+      "The plugin supports one account at a time. Developers can sign users in through Microsoft Authenticator, a browser or an in-app web view. When users return, the app can request a token silently and prompt for sign-in only when needed.",
     ],
   ],
-};
+} satisfies Story;
 
 export const posts: Story[] = [
   {
