@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, CodeXml, Hand, MoveDown } from "lucide-react";
+import { ArrowUp, ArrowUpRight, CircleCheck, CodeXml, Hand, MoveDown } from "lucide-react";
 import { posts, profile, projects, services, capabilities, type Story } from "@/content";
 import { SignInArtwork } from "./published-package";
 import { CapabilitySequence, Counter, IntroTrack, StackCard } from "./interaction";
@@ -51,7 +51,15 @@ export function More({ href, children }: { href: string; children: React.ReactNo
   );
 }
 
-export function Lead({ title, text, main = false }: { title: string; text?: string; main?: boolean }) {
+export function Lead({
+  title,
+  text,
+  main = false,
+}: {
+  title: React.ReactNode;
+  text?: string;
+  main?: boolean;
+}) {
   const Heading = main ? "h1" : "h2";
   return (
     <div className="lead">
@@ -151,6 +159,34 @@ function Socials() {
   );
 }
 
+function StoryTitle({ item }: { item: Story }) {
+  if (!item.icon) return item.title;
+  return (
+    <span className="branded-title">
+      <Image src={item.icon} alt="" width={96} height={96} unoptimized />
+      {item.title}
+    </span>
+  );
+}
+
+function ProjectSummary({ item }: { item: Story }) {
+  return (
+    <>
+      <p>{item.summary}</p>
+      {item.features && (
+        <ul className="project-features">
+          {item.features.map((feature) => (
+            <li key={feature}>
+              <CircleCheck size={17} aria-hidden />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 export function Featured({ index = false }: { index?: boolean }) {
   return (
     <section className="frame block" id={index ? undefined : "projects"} tabIndex={-1}>
@@ -162,7 +198,12 @@ export function Featured({ index = false }: { index?: boolean }) {
       <div className="stack">
         {projects.slice(0, 4).map((item, i) => (
           <StackCard index={i} key={item.slug} last={i === 3}>
-            <Link href={`/projects/${item.slug}`} className="project">
+            <Link
+              href={`/projects/${item.slug}`}
+              className="project"
+              data-image={item.image}
+              data-features={item.features ? true : undefined}
+            >
               <div className="art">
                 <Image
                   src={`/images/${item.image}.webp`}
@@ -173,12 +214,16 @@ export function Featured({ index = false }: { index?: boolean }) {
                 />
                 <div className="overlay">
                   <span className="tag">{item.category}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
+                  <h3>
+                    <StoryTitle item={item} />
+                  </h3>
+                  <ProjectSummary item={item} />
                 </div>
                 <ArrowUpRight className="open-arrow" />
               </div>
-              <p className="caption">{item.summary}</p>
+              <div className="caption">
+                <ProjectSummary item={item} />
+              </div>
             </Link>
           </StackCard>
         ))}
@@ -203,7 +248,7 @@ export function Cards({
     <div className="cards">
       {entries.map((item) => (
         <Link key={item.slug} href={`/${group}/${item.slug}`} className="tile">
-          <div className="thumbnail">
+          <div className="thumbnail" data-image={item.image}>
             <Image
               src={`/images/${item.image}.webp`}
               alt={item.alt}
@@ -218,7 +263,7 @@ export function Cards({
           </div>
           <span className="tag">{item.category}</span>
           <h3>
-            {item.title} <ArrowUpRight size={24} />
+            <StoryTitle item={item} /> <ArrowUpRight size={24} />
           </h3>
           <p>{item.summary}</p>
         </Link>
@@ -288,7 +333,7 @@ export function StoryPage({ entry, group }: { entry: Story; group: Group }) {
         </Link>
         <div>
           <span className="tag">{entry.category}</span>
-          <Lead main title={entry.title} text={entry.summary} />
+          <Lead main title={<StoryTitle item={entry} />} text={entry.summary} />
         </div>
         {entry.tools && (
           <ul className="tools">
@@ -300,7 +345,7 @@ export function StoryPage({ entry, group }: { entry: Story; group: Group }) {
         {entry.image === "msal" ? (
           <SignInArtwork />
         ) : (
-          <div className="cover">
+          <div className="cover" data-image={entry.image}>
             <Image
               src={`/images/${entry.image}.webp`}
               fill

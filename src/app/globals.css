@@ -605,11 +605,6 @@ footer a {
 .detail h1 {
   overflow-wrap: anywhere;
 }
-.estimate {
-  display: flex;
-  align-items: center;
-  font: 700 54px var(--display);
-}
 .accordion {
   width: 100%;
 }
@@ -675,15 +670,16 @@ footer a {
   background: var(--layer);
 }
 .art {
+  width: 100%;
   aspect-ratio: 1.5;
   max-height: calc(100svh - 120px);
 }
-.art img,
+.art > img,
 .thumbnail img {
   transition: transform 0.85s var(--ease);
 }
-.project:hover img,
-.tile:hover img {
+.project:hover .art > img,
+.tile:hover .thumbnail img {
   transform: scale(1.05);
 }
 .overlay {
@@ -748,6 +744,83 @@ footer a {
 }
 .caption {
   display: none;
+}
+.branded-title {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+}
+.branded-title img {
+  width: 0.95em;
+  height: 0.95em;
+}
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 22px;
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  font-weight: 450;
+  font-size: clamp(14px, 1.35vw, 16px);
+}
+.project-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.project-features svg {
+  color: var(--accent);
+}
+.overlay .project-features svg {
+  color: #d0ff71;
+}
+.project[data-features] {
+  --project-bg: #00104a;
+  --project-shade: #010928;
+}
+.project[data-image="protm-store"] {
+  --project-bg: #100d0d;
+  --project-shade: #0b0909;
+}
+.project[data-features] .overlay {
+  align-items: flex-start;
+  text-align: left;
+  padding-inline: 5%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--project-shade) 60%, transparent),
+    transparent 65%
+  );
+}
+.project[data-features] .overlay h3 {
+  font-size: clamp(38px, 4.5vw, 56px);
+}
+.project[data-features] .overlay p {
+  max-width: min(26em, 54%);
+  font-size: clamp(16px, 1.55vw, 18px);
+}
+.project[data-features] .art {
+  min-height: 460px;
+  background: var(--project-bg);
+}
+.cover[data-image="eams-dashboard"] img,
+.cover[data-image="protm-store"] img,
+.thumbnail[data-image="protm-store"] img {
+  object-position: right center;
+}
+.project[data-features] .art > img {
+  object-fit: contain;
+  object-position: right center;
+  max-width: 80%;
+  margin-left: auto;
+  mask-image: linear-gradient(90deg, transparent, black 35%),
+    linear-gradient(transparent 10%, black 24% 76%, transparent 90%);
+  mask-composite: intersect;
+}
+.project[data-image="protm-store"] .art > img {
+  mask-image: linear-gradient(90deg, transparent, black 38%),
+    linear-gradient(transparent 10%, black 18% 82%, transparent 90%);
 }
 .proof {
   display: grid;
@@ -1363,11 +1436,41 @@ footer a:hover {
   .art {
     height: 350px;
   }
+  .project[data-features] .art {
+    min-height: 0;
+  }
+  .project[data-features] .art > img {
+    object-fit: cover;
+    max-width: min(100%, 480px);
+    max-height: 300px;
+    mask-image: linear-gradient(black 70%, transparent);
+  }
+  @media (min-width: 520px) {
+    .project[data-features] .art > img {
+      mask-image: linear-gradient(90deg, transparent, black 35%),
+        linear-gradient(black 75%, transparent);
+    }
+  }
   .overlay h3 {
     font-size: 30px;
   }
-  .overlay p {
+  .project[data-features] .overlay {
+    justify-content: flex-end;
+    background: linear-gradient(transparent 50%, var(--project-shade));
+    padding: 20px 62px 20px 18px;
+    gap: 10px;
+  }
+  .project[data-features] .overlay h3 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+  .overlay p,
+  .overlay .project-features {
     display: none;
+  }
+  .project-features {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px 12px;
+    margin-top: 18px;
   }
   .caption {
     display: block;

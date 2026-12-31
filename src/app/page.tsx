@@ -17,8 +17,8 @@ export default function Home() {
             <Zap />
             <h3>Faster storefront</h3>
             <p>
-              Parallel queries and MongoDB indexes brought PROTM’s home screen load time down from 15–20
-              seconds to under two.
+              I cut load times for PROTM’s home and product screens from up to 20 seconds to 1–2
+              seconds by improving database queries and indexing.
             </p>
           </div>
           <div>
@@ -34,10 +34,8 @@ export default function Home() {
             <Counter value={100} suffix="+" />
           </div>
           <div className="metric accent">
-            <p>Share of manual accounting and payroll work automated in EAMS</p>
-            <span className="estimate">
-              ≈<Counter value={60} suffix="%" />
-            </span>
+            <p>Users on PROTM’s e-commerce platform</p>
+            <Counter value={100} suffix="K+" />
           </div>
           <div>
             <Smartphone />

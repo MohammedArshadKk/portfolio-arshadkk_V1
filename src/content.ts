@@ -118,8 +118,10 @@ export type Story = {
   title: string;
   category: string;
   image: string;
+  icon?: string;
   alt: string;
   summary: string;
+  features?: string[];
   sections: [string, string][];
   tools?: string[];
   links?: [string, string][];
@@ -127,13 +129,58 @@ export type Story = {
 
 export const projects: Story[] = [
   {
+    slug: "eams",
+    title: "Employee management",
+    category: "EAMS · Web & mobile",
+    image: "eams-dashboard",
+    alt: "EAMS concept showing a team attendance dashboard and a mobile app for clocking in, requesting leave and viewing payslips",
+    summary:
+      "I built EAMS, a web and mobile system that manages employee attendance, leave and salaries. It tracks daily check-ins and time off, calculates monthly pay and generates payslips.",
+    features: [
+      "Salary & payslips",
+      "Attendance tracking",
+      "Leave management",
+      "Expense claims",
+      "Loan applications",
+      "Salary advances",
+    ],
+    tools: ["Flutter", "React", "Node.js", "Express", "MongoDB"],
+    sections: [
+      [
+        "Project overview",
+        "Employees use the mobile app to clock in and out at work sites, request leave, submit expense receipts and apply for loans or salary advances. Managers review attendance and approve requests on the web dashboard. HR uses those records to prepare payroll.",
+      ],
+      [
+        "From approvals to payroll",
+        "When an employee takes a salary advance, they can see which month’s pay will include the deduction. HR can review unpaid leave, reimbursements and loan instalments in each pay run. EAMS calculates provident fund, employee insurance and professional tax deductions.",
+      ],
+      [
+        "Accounting and impact",
+        "I integrated Zoho Books so the accounts team can reconcile bank payments and post journal entries without entering the same payment twice. Together, bank reconciliation, salary calculations and deduction reports automated about 60% of the team’s manual accounting and payroll work.",
+      ],
+      [
+        "Connected tools",
+        "Employees sign in with their work accounts through Microsoft Entra ID. Mattermost delivers attendance and leave request notifications, and ClickUp keeps project tasks in sync.",
+      ],
+    ],
+  },
+  {
     slug: "protm",
     title: "PROTM",
-    category: "Supplements e-commerce",
-    image: "stride",
-    alt: "A sprinter against an orange background",
+    category: "Store · Android & iOS",
+    image: "protm-store",
+    icon: "/images/protm-icon.png",
+    alt: "PROTM storefront concept on a phone beside whey protein and creatine supplements",
     summary:
-      "I cut home screen load time from 15–20 seconds to under two seconds for a supplements platform with 100,000+ users.",
+      "PROTM helps 100,000+ users shop for protein powders and workout supplements. At Liquidlab, I redesigned the app and cut load times for the home and product screens from 20 seconds to 1–2 seconds.",
+    features: [
+      "Mobile UI redesign",
+      "Dynamic themes",
+      "Faster product pages",
+      "Payment integrations",
+      "Order processing",
+      "App & API releases",
+    ],
     tools: ["Node.js", "Express", "MongoDB", "Redis", "BullMQ", "Cashfree", "Razorpay", "Flutter"],
     links: [
       ["Google Play", "https://play.google.com/store/apps/details?id=com.liquidlab.tmnutrition"],
@@ -141,52 +188,24 @@ export const projects: Story[] = [
     ],
     sections: [
       [
-        "A faster home screen",
-        "I worked on the backend and Flutter app for PROTM, covering catalog delivery, payments and order processing. I ran independent database queries in parallel and added MongoDB indexes, reducing home screen load time by about 90%.",
+        "My role at Liquidlab",
+        "I joined the team working on PROTM’s existing Android and iOS apps. My work covered the Flutter storefront and the Node.js services behind the product catalog, checkout and order processing.",
       ],
       [
-        "Handling payment retries",
-        "I set up Redis and BullMQ queues to process orders and payment webhooks from Cashfree and Razorpay asynchronously. This prevented gateway retries from creating duplicate orders.",
+        "A flexible storefront",
+        "I redesigned the interface across the app and built the backend controls for home screen layouts and themes. The team can now rearrange product sections and change the look of the store from the admin panel without shipping a new app version.",
       ],
       [
-        "Storefront controls",
-        "I built a server-driven home screen and theme system across the backend, admin panel and Flutter app. I also managed releases on Google Play and the Apple App Store.",
-      ],
-    ],
-  },
-  {
-    slug: "eams",
-    title: "Employee management",
-    category: "EAMS · Payroll & attendance",
-    image: "forma",
-    alt: "Light and shadow across a concrete building",
-    summary:
-      "I built the Employee Management & Attendance System and automated about 60% of manual accounts and payroll work.",
-    tools: [
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Flutter",
-      "React",
-      "AWS S3",
-      "Zoho Books",
-      "OAuth 2.0",
-      "MQTT",
-      "WebSockets",
-      "REST APIs",
-    ],
-    sections: [
-      [
-        "Access by role",
-        "I designed the EAMS backend and mobile platform with JWT-based access for employees, managers, HR and accounts teams. I organized the API into modular Express routers and used compound indexes in Mongoose.",
+        "From 20 seconds to 1–2 seconds",
+        "Shoppers sometimes waited up to 20 seconds for the home screen or a product page to load. I ran independent database queries in parallel and added MongoDB indexes. Both screens now load in 1–2 seconds.",
       ],
       [
-        "Payroll and reconciliation",
-        "I automated PF, ESI and professional tax calculations, salary processing, bill and invoice payment tracking, advances, loan instalments and monthly deduction reports. The system parses bank statements, matches reference numbers and creates journal entries in Zoho Books through OAuth 2.0 without duplicating transactions.",
+        "Payments and orders",
+        "I integrated Cashfree and Razorpay and redesigned the order processing queues using BullMQ and Redis. The backend handles payment webhooks in the background so a repeated payment notification won’t create a second order.",
       ],
       [
-        "Attendance and documents",
-        "I added GPS geofencing for attendance and used MQTT and WebSockets for live task timers and presence. Employees can scan receipts across multiple pages and combine PDFs. I used presigned S3 URLs for direct uploads and integrated Azure AD single sign-on and Slack bots.",
+        "Releases and deployments",
+        "I managed Android releases on Google Play, iOS releases on the App Store and production deployments for the backend services.",
       ],
     ],
   },
@@ -411,19 +430,19 @@ export const posts: Story[] = [
   },
   {
     slug: "bank-reconciliation",
-    title: "Matching payments by reference",
-    category: "EAMS · Automation",
+    title: "When two payments look alike",
+    category: "Bank reconciliation",
     image: "notes",
     alt: "Documents on a work surface",
-    summary: "How EAMS turns uploaded bank statements into Zoho Books journal entries.",
+    summary: "Two payments can share a date and an amount. How can an accounts team tell them apart?",
     sections: [
       [
-        "Reconciling transactions",
-        "I built a reconciliation workflow that parses uploaded bank statements and matches transactions by reference number. The system creates journal entries automatically without duplicating payments.",
+        "The same amount, twice",
+        "Imagine two employees submit identical travel expenses on the same day. Both payments belong in the books. A second copy of either payment would overstate expenses, but dropping one because the amounts match would understate them.",
       ],
       [
-        "Connecting to Zoho Books",
-        "I integrated Zoho Books through OAuth 2.0. Together with salary processing, deductions and other accounting workflows, EAMS automated about 60% of manual accounts and payroll work.",
+        "A useful question",
+        "When I work on reconciliation, I ask what an accountant needs to verify a payment. Can they trace it back to the bank statement, see whether it’s already recorded and spot anything that still needs review?",
       ],
     ],
     links: [["Explore EAMS", "/projects/eams"]],
