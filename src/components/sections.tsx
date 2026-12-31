@@ -5,6 +5,8 @@ import { posts, profile, projects, services, plugin, type Story } from "@/conten
 import { Accordion, Counter, IntroTrack, StackCard } from "./interaction";
 import { Inquiry } from "./contact";
 
+const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 function CuriosityCard() {
   return (
     <div className="curiosity-card">
@@ -39,8 +41,9 @@ export function Portrait({ flip = false }: { flip?: boolean }) {
 }
 
 export function More({ href, children }: { href: string; children: React.ReactNode }) {
+  const external = /^https?:\/\//i.test(href);
   return (
-    <Link className="pill" href={href}>
+    <Link className="pill" href={href} {...(external ? newTab : {})}>
       {children}
       <ArrowUpRight size={19} />
     </Link>
@@ -128,13 +131,13 @@ export function Intro() {
 function Socials() {
   return (
     <div className="socials">
-      <a href={profile.leetcode}>
+      <a href={profile.leetcode} {...newTab}>
         LeetCode <ArrowUpRight size={15} />
       </a>
-      <a href={profile.github}>
+      <a href={profile.github} {...newTab}>
         GitHub <ArrowUpRight size={15} />
       </a>
-      <a href={profile.linkedin}>
+      <a href={profile.linkedin} {...newTab}>
         LinkedIn <ArrowUpRight size={15} />
       </a>
     </div>
