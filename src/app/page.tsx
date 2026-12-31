@@ -25,8 +25,8 @@ export default function Home() {
             <Radio />
             <h3>Live gate calls</h3>
             <p>
-              I built WebRTC signaling for two-way voice calls between parking kiosks and operator
-              tablets at Lulu Chennai Hypermarket.
+              I implemented a WebRTC signaling server and voice intercom integration in the PMS
+              product solution to support real-time parking exit assistance.
             </p>
           </div>
           <div className="metric">

@@ -355,6 +355,19 @@ export function StoryPage({ entry, group }: { entry: Story; group: Group }) {
             />
           </div>
         )}
+        {entry.features && (
+          <section>
+            <h2>Key features</h2>
+            <ul className="project-features detail-features">
+              {entry.features.map((feature) => (
+                <li key={feature}>
+                  <CircleCheck size={17} aria-hidden />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {entry.sections.map(([title, body]) => (
           <section key={title}>
             <h2>{title}</h2>

@@ -779,9 +779,17 @@ footer a {
   --project-bg: #00104a;
   --project-shade: #010928;
 }
-.project[data-image="protm-store"] {
+.project[data-image="protm-app"] {
   --project-bg: #100d0d;
   --project-shade: #0b0909;
+}
+.project[data-image="tims-rfid"] {
+  --project-bg: #07141c;
+  --project-shade: #040d12;
+}
+.project[data-image="pms-parking"] {
+  --project-bg: #090c11;
+  --project-shade: #05070a;
 }
 .project[data-features] .overlay {
   align-items: flex-start;
@@ -805,8 +813,12 @@ footer a {
   background: var(--project-bg);
 }
 .cover[data-image="eams-dashboard"] img,
-.cover[data-image="protm-store"] img,
-.thumbnail[data-image="protm-store"] img {
+.cover[data-image="protm-app"] img,
+.cover[data-image="tims-rfid"] img,
+.cover[data-image="pms-parking"] img,
+.thumbnail[data-image="protm-app"] img,
+.thumbnail[data-image="tims-rfid"] img,
+.thumbnail[data-image="pms-parking"] img {
   object-position: right center;
 }
 .project[data-features] .art > img {
@@ -818,9 +830,14 @@ footer a {
     linear-gradient(transparent 10%, black 24% 76%, transparent 90%);
   mask-composite: intersect;
 }
-.project[data-image="protm-store"] .art > img {
+.project[data-image="protm-app"] .art > img {
   mask-image: linear-gradient(90deg, transparent, black 38%),
-    linear-gradient(transparent 10%, black 18% 82%, transparent 90%);
+    linear-gradient(transparent 3%, black 9% 93%, transparent 99%);
+}
+.project[data-image="tims-rfid"] .art > img,
+.project[data-image="pms-parking"] .art > img {
+  mask-image: linear-gradient(90deg, transparent, black 36%),
+    linear-gradient(transparent 3%, black 10% 92%, transparent 99%);
 }
 .proof {
   display: grid;
