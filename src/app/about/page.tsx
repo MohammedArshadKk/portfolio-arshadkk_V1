@@ -1,12 +1,29 @@
+import type { Metadata } from "next";
 import { MoveDown } from "lucide-react";
 import { Career } from "@/components/career";
 import { Contact, Lead, More, Portrait, Services } from "@/components/sections";
 import { SkillShowcase } from "@/components/skill-showcase";
 import { profile } from "@/content";
+import { getSiteUrl } from "@/lib/site";
 
-export const metadata = {
+const siteUrl = getSiteUrl();
+const aboutDescription =
+  "About Mohammed Arshad KK (Arshad KK), a Software Development Engineer and Mobile Application Developer at Liquidlab Infosystems specializing in Flutter apps, Node.js backend engineering, full-stack platforms, and real-time IoT systems.";
+
+export const metadata: Metadata = {
   title: "About",
-  description: profile.bio,
+  description: aboutDescription,
+  alternates: siteUrl ? { canonical: "/about" } : undefined,
+  openGraph: {
+    title: `About | ${profile.name}`,
+    description: aboutDescription,
+    url: siteUrl ? "/about" : undefined,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About | ${profile.name}`,
+    description: aboutDescription,
+  },
 };
 
 export default function About() {
