@@ -320,8 +320,8 @@ export function ThemeToggle() {
         } catch {}
       }}
     >
-      <Sun size={16} />
       <Moon size={15} />
+      <Sun size={16} />
     </button>
   );
 }

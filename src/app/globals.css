@@ -338,13 +338,13 @@ h3 {
 .theme svg:first-child {
   color: var(--contrast);
 }
-[data-theme="dark"] .theme::before {
+[data-theme="light"] .theme::before {
   transform: translateX(33px);
 }
-[data-theme="dark"] .theme svg:first-child {
+[data-theme="light"] .theme svg:first-child {
   color: var(--ink);
 }
-[data-theme="dark"] .theme svg:last-child {
+[data-theme="light"] .theme svg:last-child {
   color: var(--contrast);
 }
 
@@ -1302,7 +1302,7 @@ footer a:hover {
     width: 26px;
     height: 26px;
   }
-  [data-theme="dark"] .theme::before {
+  [data-theme="light"] .theme::before {
     transform: translateX(30px);
   }
   .block {
