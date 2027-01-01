@@ -1,0 +1,265 @@
+.catalog {
+  padding-block: clamp(132px, 18svh, 184px) var(--spacing);
+}
+
+.catalog header,
+.toolbar,
+.toolbar a,
+.switcher,
+.switcher label,
+.caption,
+.meta {
+  display: flex;
+  align-items: center;
+}
+
+.catalog header,
+.toolbar,
+.caption {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.catalog header {
+  align-items: baseline;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.catalog sup {
+  color: var(--accent);
+  font-size: 0.32em;
+  font-weight: 450;
+  vertical-align: top;
+  display: inline-block;
+  margin-top: 0.25em;
+}
+
+.toolbar {
+  gap: clamp(12px, 3vw, 44px);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.toolbar a,
+.switcher label {
+  gap: 8px;
+}
+
+.toolbar a:hover,
+.toolbar a svg {
+  color: var(--accent);
+}
+
+.switcher {
+  padding: 4px;
+  border-radius: 40px;
+  border: 1px solid var(--line);
+  background: var(--layer);
+}
+
+.switcher label {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: inherit;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+
+.switcher input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switcher label:has(:checked) {
+  color: var(--contrast);
+  background: var(--accent);
+}
+
+.switcher label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 80px) clamp(26px, 4vw, 48px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.projects a {
+  display: grid;
+  gap: 15px;
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 3 / 2;
+  background: var(--layer);
+}
+
+.art img {
+  transition: transform 650ms var(--ease);
+}
+
+.meta {
+  gap: 12px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.meta span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+
+.projects h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-top: 5px;
+  transition: color 250ms;
+}
+
+.arrow {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color 250ms, color 250ms, transform 350ms var(--ease);
+}
+
+.projects p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.projects a:is(:hover, :focus-visible) h2 {
+  color: var(--accent);
+}
+
+.projects a:is(:hover, :focus-visible) .arrow {
+  background: var(--accent);
+  color: var(--contrast);
+  transform: rotate(12deg);
+}
+
+.projects a:is(:hover, :focus-visible) img {
+  transform: scale(1.045);
+}
+
+/* Both modes use the same links and images, preserving focus and document order. */
+.catalog:has([value="list"]:checked) .projects {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+
+.catalog:has([value="list"]:checked) .projects a {
+  grid-template-columns: clamp(100px, 13vw, 154px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog:has([value="list"]:checked) .art {
+  border-radius: 10px;
+}
+
+.catalog:has([value="list"]:checked) .projects p {
+  display: none;
+}
+
+@media (min-width: 810px) {
+  .catalog:has([value="grid"]:checked) .projects {
+    padding-bottom: 56px;
+  }
+  .catalog:has([value="grid"]:checked) .projects li:nth-child(even) {
+    translate: 0 56px;
+  }
+}
+
+@media (max-width: 940px) {
+  .catalog header {
+    display: grid;
+    gap: 28px;
+  }
+
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 810px) and (max-width: 940px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .toolbar,
+  .meta {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .switcher label {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .arrow {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+  .catalog:has([value="list"]:checked) .projects a {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .catalog:has([value="list"]:checked) h2 {
+    font-size: 22px;
+  }
+  .catalog:has([value="list"]:checked) .arrow {
+    display: none;
+  }
+  .catalog:has([value="list"]:checked) .art {
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 370px) {
+  .switcher label svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog header {
+    animation: enter 500ms var(--ease);
+  }
+  .catalog:has([value="list"]:checked) li {
+    animation: enter 360ms var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    .catalog:has([value="grid"]:checked) li {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 27%;
+    }
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes unfold {
+  from { opacity: 0.3; transform: translateY(32px) scale(0.96); }
+}

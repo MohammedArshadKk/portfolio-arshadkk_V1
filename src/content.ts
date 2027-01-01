@@ -16,7 +16,32 @@ export const job = {
   company: "Liquidlab Infosystems",
   period: "Jan 2025 – Present",
   focus: "Full-stack, backend and mobile development",
-  clients: "BIAL (Bengaluru International Airport), Lulu Group, Designa, Schneider Electric and PROTM",
+  highlights: [
+    [
+      "Payroll & accounting",
+      "I built EAMS to automate about 60% of manual payroll and accounting work, including bank reconciliation and journal entries in Zoho Books.",
+    ],
+    [
+      "E-commerce",
+      "I cut PROTM’s home screen load time from 15–20 seconds to under 2 seconds for an app with over 100,000 users. I also built admin-controlled layouts and queued payment webhooks with Redis and BullMQ.",
+    ],
+    [
+      "Airport & parking systems",
+      "At Bengaluru International Airport, my Flutter app processed over 100 RFID tags per second to track trolleys. I also worked on parking gates and built a valet system with QR verification and push notifications.",
+    ],
+    [
+      "Team collaboration",
+      "I customized and hosted Mattermost for staff and clients. I added automated workflows, shared documentation, folder uploads and WebRTC calls.",
+    ],
+    [
+      "Deployment & releases",
+      "I automated deployments to AWS with Docker, Nginx and CI/CD pipelines, and managed releases on Google Play and the App Store.",
+    ],
+    [
+      "Client projects",
+      "I worked on projects for Bengaluru International Airport (BIAL), Lulu Group, Designa, Schneider Electric and PROTM.",
+    ],
+  ],
 };
 
 export const education = [
@@ -95,11 +120,11 @@ export const skillPages = [
   {
     title: "Frameworks & platforms",
     icon: "devices",
-    description: "I build cross-platform apps that share a backend and connect to hardware like scanners and printers.",
+    description: "I build native Android and iOS apps. I use MethodChannel to send RFID scans to Flutter.",
     groups: [
-      ["Mobile", ["Flutter (Android & iOS)", "React Native"]],
-      ["Backend", ["Express.js"]],
-      ["Working knowledge", ["React"]],
+      ["Mobile development", ["Native Android", "Native iOS", "Flutter", "React Native"]],
+      ["Flutter platform channels", ["MethodChannel", "Native APIs"]],
+      ["Web & backend", ["Express.js", "React (working knowledge)"]],
     ],
   },
   {
@@ -162,12 +187,6 @@ export const skillPages = [
     ],
   },
 ] as const;
-
-// The About page uses the same skills in its compact accordion.
-export const skills = skillPages.map(({ title, groups }) => [
-  title,
-  groups.map(([label, items]) => label + " — " + items.join(", ") + ".").join(" "),
-]);
 
 export type Story = {
   slug: string;

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Children, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown, CircleCheck, Menu, Moon, Sun, X } from "lucide-react";
 import {
   animate,
@@ -103,8 +103,8 @@ const links = [
   ["/projects", "Projects"],
 ];
 
-const HOME_SECTIONS: readonly string[] = ["about", "package", "projects", "skills", "contact"];
-const ABOUT_SECTIONS: readonly string[] = ["contact"];
+const ABOUT_SECTIONS: readonly string[] = ["skills", "experience", "education", "contact"];
+const HOME_SECTIONS = ["about", "package", "projects", ...ABOUT_SECTIONS];
 
 export function Navigation() {
   const path = usePathname();
@@ -164,7 +164,6 @@ export function Navigation() {
     }
 
     function syncUrl(section: string) {
-      if (path !== "/") return;
       const targetHash = section ? `#${section}` : "";
       if (location.hash === targetHash) return;
       const nextUrl = `${location.pathname}${location.search}${targetHash}`;
@@ -179,7 +178,7 @@ export function Navigation() {
       setScrollState((prev) =>
         prev.path === path && prev.section === current ? prev : { path, section: current },
       );
-      if (allowUrlUpdate && path === "/") {
+      if (allowUrlUpdate) {
         clearTimeout(urlTimer);
         urlTimer = setTimeout(() => {
           if (Date.now() >= anchorScrollUntil) syncUrl(current);
@@ -235,7 +234,9 @@ export function Navigation() {
 
   function getAriaCurrent(href: string): "page" | "location" | undefined {
     if (path === "/") {
-      if (activeSection === "about") return href === "/about" ? "location" : undefined;
+      if (["about", "experience", "education"].includes(activeSection)) {
+        return href === "/about" ? "location" : undefined;
+      }
       if (activeSection === "package" || activeSection === "projects") {
         return href === "/projects" ? "location" : undefined;
       }
@@ -397,50 +398,6 @@ export function StackCard({
   );
 }
 
-function useChapterEntry() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "start 25%"] });
-  return { ref, progress: scrollYProgress };
-}
-
-export function Biography({ children }: { children: ReactNode }) {
-  const experience = useChapterEntry();
-  const services = useChapterEntry();
-  const education = useChapterEntry();
-  const refs = [null, experience.ref, services.ref, education.ref];
-  const chapter = useTransform(
-    () => experience.progress.get() + services.progress.get() + education.progress.get(),
-  );
-  const progress = useSpring(chapter, spring);
-  const y = useTransform(progress, (value) => `${-100 * value}%`);
-  return (
-    <div className="frame biography">
-      <aside aria-hidden>
-        <div className="bio-window">
-          <motion.div className="bio-strip" style={{ y }}>
-            {["arshad-portrait", "parking", "airport", "notes"].map((image, i) => (
-              <div key={image}>
-                <Image
-                  fill
-                  sizes="340px"
-                  src={`/images/${image}.webp`}
-                  alt=""
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </aside>
-      <div>
-        {Children.map(children, (child, index) => (
-          <div ref={refs[index]}>{child}</div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const visible = useInView(ref, { once: true });
@@ -524,28 +481,20 @@ export function CapabilitySequence({ rows, children }: { rows: string[][]; child
             selectionY.current = window.scrollY;
             setActive(index);
           }}
-          checklist
         />
       </div>
     </section>
   );
 }
 
-export function Accordion({ rows }: { rows: string[][] }) {
-  const [active, setActive] = useState(-1);
-  return <AccordionRows rows={rows} active={active} onChange={setActive} />;
-}
-
 function AccordionRows({
   rows,
   active,
   onChange,
-  checklist = false,
 }: {
   rows: string[][];
   active: number;
   onChange: (index: number) => void;
-  checklist?: boolean;
 }) {
   const id = useId();
   return (
@@ -568,20 +517,16 @@ function AccordionRows({
             </h3>
             <div className="answer" id={panelId} aria-hidden={!expanded}>
               <div>
-                {checklist ? (
-                  <div className="checklist">
-                    <ul>
-                      {items.map((item) => (
-                        <li key={item}>
-                          <CircleCheck size={18} strokeWidth={1.6} aria-hidden />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <p>{items[0]}</p>
-                )}
+                <div className="checklist">
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item}>
+                        <CircleCheck size={18} aria-hidden />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

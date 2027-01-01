@@ -836,19 +836,6 @@ footer a {
   mask-image: linear-gradient(90deg, transparent, black 36%),
     linear-gradient(transparent 3%, black 10% 92%, transparent 99%);
 }
-.faq {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  align-items: start;
-  gap: 70px;
-}
-.faq .lead {
-  position: sticky;
-  top: 110px;
-}
-.faq h3 {
-  font-size: 26px;
-}
 .cards {
   min-width: 0;
   display: grid;
@@ -965,39 +952,46 @@ footer a:hover {
 }
 
 /* Secondary pages */
-.biography {
+.about-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  min-height: min(100svh, 960px);
+  padding-block: 154px var(--spacing);
+  gap: 52px;
 }
-.biography > div {
-  grid-area: 1/1;
-}
-.biography aside {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+.about-intro > div:first-child {
   display: grid;
-  place-items: center;
-  grid-area: 1/2;
-}
-.biography section:not(.capability-track) {
-  min-height: 90svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   gap: 24px;
-  padding-block: 100px;
 }
-.role {
-  padding-block: 16px;
-  border-bottom: 1px solid var(--line);
+.about-intro .lead p {
+  color: var(--accent);
+  font-weight: 500;
 }
-.role p {
-  font-size: 16px;
-  margin-top: 12px;
+.about-intro .portrait {
+  justify-self: center;
+  rotate: 4deg;
 }
+@media (min-width: 810px) {
+  .about-services .capability-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-content: center;
+    gap: clamp(42px, 6vw, 90px);
+  }
+}
+@media (max-width: 809px) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-block: 130px 32px;
+    gap: 32px;
+  }
+  .about-intro .portrait {
+    grid-row: 1;
+  }
+}
+
 .detail {
   max-width: 1080px;
 }
@@ -1255,22 +1249,12 @@ footer a:hover {
   .overlay h3 {
     font-size: 48px;
   }
-  .faq {
-    gap: 40px;
-    grid-template-columns: 35% 1fr;
-  }
-  .faq h3 {
-    font-size: 21px;
-  }
   .thumbnail {
     height: 260px;
   }
   .contact {
     grid-template-columns: 1fr;
     gap: 80px;
-  }
-  .biography h1 {
-    font-size: 76px;
   }
 }
 @media (min-width: 810px) and (max-width: 1199px) and (max-height: 879px) {
@@ -1456,12 +1440,8 @@ footer a:hover {
     --gap: 65px;
   }
   .cards,
-  .faq,
   .inquiry {
     grid-template-columns: 1fr;
-  }
-  .faq .lead {
-    position: static;
   }
   .cards {
     gap: 44px;
@@ -1490,21 +1470,6 @@ footer a:hover {
   footer {
     text-align: center;
   }
-  .biography {
-    display: block;
-  }
-  .biography aside {
-    position: static;
-    height: auto;
-    padding-top: 130px;
-  }
-  .biography section:not(.capability-track) {
-    min-height: 0;
-    padding-block: 55px;
-  }
-  .biography h1 {
-    font-size: 56px;
-  }
   .cover {
     aspect-ratio: 1;
   }
@@ -1527,9 +1492,6 @@ footer a:hover {
   .art {
     max-height: none;
   }
-  .biography aside {
-    position: static;
-  }
 }
 @media (min-width: 810px) and (max-height: 650px),
   (min-width: 810px) and (prefers-reduced-motion: reduce) {
@@ -1549,10 +1511,6 @@ footer a:hover {
     width: min(100%, 760px);
     margin: auto;
   }
-  .biography aside {
-    height: auto;
-    padding-top: 160px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1569,17 +1527,6 @@ footer a:hover {
   }
 }
 
-.bio-window {
-  width: var(--portrait);
-  aspect-ratio: 5/7;
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-.bio-strip,
-.bio-strip > div {
-  height: 100%;
-  position: relative;
-}
 .stack-measure {
   pointer-events: none;
 }
@@ -1604,26 +1551,12 @@ footer a:hover {
     transform: translateX(250%);
   }
 }
-@media (max-width: 809px), (max-height: 650px), (prefers-reduced-motion: reduce) {
-  .bio-strip {
-    transform: none !important;
-  }
-  .bio-strip > div + div {
-    display: none;
-  }
-}
-@media (max-width: 809px) {
-  .bio-window {
-    width: min(80vw, 340px);
-  }
-}
 .tile h3 {
   overflow-wrap: anywhere;
 }
 @media (max-width: 809px) {
   .cards,
   .contact,
-  .faq,
   .inquiry {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1633,18 +1566,6 @@ footer a:hover {
   }
   .contact .portrait {
     margin-top: 22px;
-  }
-}
-@media (min-width: 810px) and (max-width: 930px) {
-  .biography {
-    grid-template-columns: minmax(0, 1fr) 34%;
-    gap: 40px;
-  }
-  .biography h1 {
-    font-size: 65px;
-  }
-  .faq h2 {
-    font-size: 43px;
   }
 }
 
@@ -1723,7 +1644,7 @@ footer a:hover {
   transition-delay: 100ms;
 }
 @media (min-width: 810px) and (min-height: 651px) and (prefers-reduced-motion: no-preference) {
-  #services .capability-track {
+  .intro #services .capability-track {
     width: min(53%, 600px);
   }
 }

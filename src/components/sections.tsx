@@ -105,7 +105,9 @@ function AboutChapter() {
         </div>
         <Socials />
         <div className="actions">
-          <More href="/about">My experience</More>
+          <a className="pill" href="#experience">
+            My experience <MoveDown size={18} aria-hidden />
+          </a>
           <a className="pill" href="/mohammed-arshad-kk-resume.pdf" target="_blank" rel="noreferrer">
             View résumé <ArrowUpRight size={19} />
           </a>
@@ -187,12 +189,11 @@ function ProjectSummary({ item }: { item: Story }) {
   );
 }
 
-export function Featured({ index = false }: { index?: boolean }) {
+export function Featured() {
   return (
-    <section className="frame block" id={index ? undefined : "projects"} tabIndex={-1}>
+    <section className="frame block" id="projects" tabIndex={-1}>
       <Lead
         title="Featured projects"
-        main={index}
         text="From speeding up an online store to tracking airport trolleys, these projects bring together my backend, mobile and hardware work."
       />
       <div className="stack">
@@ -208,7 +209,6 @@ export function Featured({ index = false }: { index?: boolean }) {
                 <Image
                   src={`/images/${item.image}.webp`}
                   alt={item.alt}
-                  loading={index && i === 0 ? "eager" : "lazy"}
                   fill
                   sizes="(min-width:1200px) 1120px, 95vw"
                 />
@@ -228,7 +228,7 @@ export function Featured({ index = false }: { index?: boolean }) {
           </StackCard>
         ))}
       </div>
-      {!index && <More href="/projects">Browse all projects</More>}
+      <More href="/projects">Browse all projects</More>
     </section>
   );
 }

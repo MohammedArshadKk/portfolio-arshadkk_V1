@@ -18,7 +18,7 @@ const icons = {
 const logos: Record<string, string> = {
   Dart: "skills/dart",
   "Node.js": "skills/nodejs",
-  "Flutter (Android & iOS)": "flutter",
+  Flutter: "flutter",
   MongoDB: "skills/mongodb",
   PostgreSQL: "skills/postgresql",
   Redis: "skills/redis",

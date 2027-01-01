@@ -1,0 +1,130 @@
+.career > section {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(42px, 6vw, 90px);
+  padding-top: max(100px, var(--spacing));
+}
+
+.career > section + section {
+  margin-top: var(--spacing);
+  border-top: 1px solid var(--line);
+}
+
+.career header {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.career header h2 {
+  margin-bottom: 28px;
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.period + h3 {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+
+.career p {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+
+.career .company {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.career header a {
+  margin-top: 20px;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0 0 0 7px;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-left: clamp(26px, 3vw, 42px);
+}
+
+.timeline li:not(:last-child) {
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+
+.timeline li::before,
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 0;
+}
+
+.timeline li:not(:last-child)::before {
+  width: 1px;
+  height: 100%;
+  background: var(--line);
+}
+
+.timeline li::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line);
+  translate: -45% -50%;
+}
+
+.timeline h3 {
+  font-size: clamp(24px, 2.1vw, 30px);
+}
+
+ol.timeline li::before,
+ol.timeline li::after {
+  top: 11px;
+}
+
+@media (min-width: 810px) and (min-height: 650px) {
+  .career header {
+    position: sticky;
+    top: 116px;
+  }
+}
+
+@media (max-width: 809px) {
+  .career > section {
+    grid-template-columns: 1fr;
+  }
+
+  .career header h2 {
+    margin-bottom: 12px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline li,
+    .career header h2 {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0.2; transform: translateY(18px); }
+}
