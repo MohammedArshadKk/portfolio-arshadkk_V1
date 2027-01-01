@@ -2,7 +2,7 @@
 
 ## Technical skills
 
-The skill cards use the existing Flutter logo and seven local SVGs from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0/icons). The license is in `public/images/skills/devicon-license.txt`.
+The skill pages use the existing Flutter logo and seven local SVGs from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0/icons). The license is in `public/images/skills/devicon-license.txt`.
 
 ## Published package
 

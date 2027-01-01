@@ -272,19 +272,6 @@ export function Cards({
   );
 }
 
-export function Journal() {
-  return (
-    <section className="frame block">
-      <Lead
-        title="Engineering notes"
-        text="How I tackled slow queries, repeated RFID reads and bank reconciliation."
-      />
-      <Cards group="blogs" entries={posts.slice(0, 2)} />
-      <More href="/blogs">Browse all notes</More>
-    </section>
-  );
-}
-
 export function Contact() {
   return (
     <section id="contact" className="frame block contact" tabIndex={-1}>

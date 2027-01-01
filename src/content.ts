@@ -81,52 +81,93 @@ export const capabilities = [
   ...services,
 ];
 
-export const skills = [
-  [
-    "Languages & runtimes",
-    "JavaScript, Node.js, Dart and SQL. I also have working knowledge of Go, TypeScript and Python.",
-  ],
-  [
-    "Frameworks & platforms",
-    "Express.js, Flutter for Android and iOS, and React Native. I also have working knowledge of React.",
-  ],
-  [
-    "Computer science & architecture",
-    "Data structures and algorithms, object-oriented programming, Clean Architecture, MVVM, MVC, microservices, REST APIs and server-driven interfaces.",
-  ],
-  [
-    "Databases & caching",
-    "MongoDB with Mongoose, PostgreSQL, Redis, BullMQ, indexing and query optimization, Firebase and Firestore.",
-  ],
-  [
-    "Real-time systems",
-    "MQTT, WebSockets, WebRTC signaling, Firebase Cloud Messaging, Dart isolates, Bluetooth Low Energy and RFID.",
-  ],
-  [
-    "Cloud, DevOps & releases",
-    "Docker, AWS EC2 and S3, Nginx, CI/CD, Git, Linux, Google Play and the Apple App Store.",
-  ],
-  [
-    "Authentication & integrations",
-    "JWT, OAuth 2.0 for Zoho Books, Azure AD with MSAL, Google Auth, Razorpay and Cashfree.",
-  ],
-  ["AI tools", "Claude Code, Codex, Antigravity and Cursor."],
-];
-
-export const skillRows = [
-  [
-    ["Flutter", "flutter", "I build Android and iOS apps from one codebase, with native support for scanners and printers."],
-    ["Node.js", "nodejs", "I build REST APIs with Express and process orders and payments in background jobs."],
-    ["MongoDB", "mongodb", "I model data with Mongoose and tune indexes to speed up searches and product pages."],
-    ["Docker", "docker", "I package backend services in containers so they run consistently from development to production."],
-  ],
-  [
-    ["AWS", "amazonwebservices", "I run backend services on EC2 and use S3 for secure file uploads and storage."],
-    ["Dart", "dart", "I use isolates to process RFID scans while keeping the app responsive."],
-    ["Redis", "redis", "I cache frequently requested data and use BullMQ to queue work that can run in the background."],
-    ["PostgreSQL", "postgresql", "I design relational tables and write SQL queries for reports and automated workflows."],
-  ],
+export const skillPages = [
+  {
+    title: "Languages & runtimes",
+    icon: "code",
+    description: "I use JavaScript for backend services, Dart for mobile apps and SQL to work with relational data.",
+    groups: [
+      ["Languages", ["JavaScript", "Dart", "SQL"]],
+      ["Runtime", ["Node.js"]],
+      ["Working knowledge", ["Go", "TypeScript", "Python"]],
+    ],
+  },
+  {
+    title: "Frameworks & platforms",
+    icon: "devices",
+    description: "I build cross-platform apps that share a backend and connect to hardware like scanners and printers.",
+    groups: [
+      ["Mobile", ["Flutter (Android & iOS)", "React Native"]],
+      ["Backend", ["Express.js"]],
+      ["Working knowledge", ["React"]],
+    ],
+  },
+  {
+    title: "CS & architecture",
+    icon: "architecture",
+    description: "I separate business rules from screens and storage so each can change independently.",
+    groups: [
+      ["Foundations", ["Data structures & algorithms", "Object-oriented programming"]],
+      ["Application design", ["Clean Architecture", "MVVM", "MVC"]],
+      ["Systems", ["Microservices", "REST APIs", "Server-driven UI"]],
+    ],
+  },
+  {
+    title: "Databases & caching",
+    icon: "database",
+    description: "I model data around how an app reads it, then tune slow queries and cache frequent requests.",
+    groups: [
+      ["Data storage", ["MongoDB", "Mongoose", "PostgreSQL", "Firebase", "Firestore"]],
+      ["Caching & queues", ["Redis", "BullMQ"]],
+      ["Performance", ["Indexing", "Query optimization"]],
+    ],
+  },
+  {
+    title: "Real-time systems",
+    icon: "radio",
+    description: "I connect devices to live dashboards and process RFID scans without blocking the interface.",
+    groups: [
+      ["Messaging", ["MQTT", "WebSockets", "WebRTC signaling", "Firebase Cloud Messaging"]],
+      ["Device connectivity", ["Bluetooth Low Energy", "RFID"]],
+      ["Parallel processing", ["Dart isolates"]],
+    ],
+  },
+  {
+    title: "Cloud, DevOps & releases",
+    icon: "cloud",
+    description: "I deploy backend services to AWS and manage Android and iOS releases.",
+    groups: [
+      ["Infrastructure", ["AWS EC2", "AWS S3", "Docker", "Nginx", "Linux"]],
+      ["Delivery", ["Git", "CI/CD"]],
+      ["App releases", ["Google Play", "Apple App Store"]],
+    ],
+  },
+  {
+    title: "Auth & integrations",
+    icon: "auth",
+    description: "I connect apps to sign-in providers, payment gateways and accounting software.",
+    groups: [
+      ["Authentication", ["JWT", "Azure AD (MSAL)", "Google Auth"]],
+      ["Accounting", ["Zoho Books (OAuth 2.0)"]],
+      ["Payments", ["Razorpay", "Cashfree"]],
+    ],
+  },
+  {
+    title: "AI tools",
+    icon: "ai",
+    description: "I use coding assistants to explore code, investigate bugs and review changes.",
+    groups: [
+      ["Coding agents", ["Claude Code", "Codex"]],
+      ["Development environments", ["Antigravity", "Cursor"]],
+    ],
+  },
 ] as const;
+
+// The About page uses the same skills in its compact accordion.
+export const skills = skillPages.map(({ title, groups }) => [
+  title,
+  groups.map(([label, items]) => label + " — " + items.join(", ") + ".").join(" "),
+]);
 
 export type Story = {
   slug: string;

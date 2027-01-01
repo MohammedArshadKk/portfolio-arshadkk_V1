@@ -1,185 +1,350 @@
-.track {
-  --gap: 20px;
+.stage {
   padding-block: var(--spacing);
 }
 .heading,
-.details header {
+.controls,
+.contents h3,
+.contents button,
+.folio,
+.page ul,
+.page li {
   display: flex;
   align-items: center;
+}
+.heading,
+.folio {
   justify-content: space-between;
-  gap: 12px;
 }
 .heading {
-  margin-bottom: 42px;
+  gap: 12px;
+  margin-bottom: 36px;
 }
-.heading button {
-  width: auto;
-  flex-shrink: 0;
+.controls {
+  gap: 10px;
 }
-.rows {
+.controls button {
   display: grid;
-  gap: var(--gap);
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: var(--pad);
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  transition: background 200ms, color 200ms;
 }
-.row {
+.controls button:hover:enabled {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.picker,
+.leaf {
+  display: none;
+}
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.book {
+  --inset: clamp(30px, 4vw, 56px);
+  --corner: var(--radius);
+  --sheet: color-mix(in srgb, var(--paper) 20%, var(--layer));
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  margin: 0;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--corner);
+  background: var(--sheet);
+  perspective: 2100px;
+  box-shadow:
+    0 2px 0 var(--line),
+    0 5px 0 var(--paper),
+    0 7px 0 var(--line),
+    0 11px 0 var(--accent),
+    0 24px 38px -24px #0006;
+}
+.contents,
+.page {
+  height: 100%;
+  padding: clamp(28px, 4svh, 42px) var(--inset);
+  background-color: var(--sheet);
+}
+.contents {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--corner) 0 0 var(--corner);
+  background-image: linear-gradient(to left, #0002, transparent 8%);
+  border-right: 1px solid #0002;
+}
+.contents h3 {
+  gap: 14px;
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.contents svg,
+.folio {
+  color: var(--accent);
+}
+.contents ol {
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
+  flex: 1;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.contents button {
+  width: 100%;
+  height: 100%;
+  min-height: 42px;
+  gap: 14px;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 450;
+  text-align: left;
+}
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted currentColor;
+  opacity: 0.32;
+}
+.contents button:hover,
+.contents button[aria-current] {
+  color: var(--accent);
+}
+.contents button[aria-current] {
+  font-weight: 650;
+}
+.contents button[aria-current] .leader {
+  border-bottom-style: solid;
+  opacity: 1;
+}
+.folio,
+.contents button span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+/* All sheets share one cell so the tallest chapter sets the book height. */
+.pages {
+  display: grid;
+}
+.pages > div {
+  grid-area: 1 / 1;
+}
+.pages > [data-current="false"] {
+  visibility: hidden;
+}
+.page {
+  position: relative;
+  border-radius: 0 var(--corner) var(--corner) 0;
+  background-image: linear-gradient(to right, #0002, transparent 8%);
+}
+.folio {
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.page h3 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  letter-spacing: -0.025em;
+  margin-top: 14px;
+  line-height: 1.15;
+}
+.page p {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.page section {
+  margin-top: clamp(14px, 2.1svh, 22px);
+}
+.page h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--body);
+}
+.page ul {
+  flex-wrap: wrap;
+  gap: 7px;
   padding: 0;
   list-style: none;
-  gap: var(--gap);
 }
-.row li {
-  padding: clamp(22px, 2.4vw, 34px);
-  border-radius: var(--radius);
-  background: var(--layer);
+.page li {
+  padding: 6px 12px;
+  gap: 7px;
+  border-radius: 10px;
+  font-size: clamp(14px, 1.12vw, 16px);
+  font-weight: 450;
+  background: var(--paper);
 }
-.row img {
+.page img {
   object-fit: contain;
 }
-.row h3 {
-  margin: 22px 0 10px;
-}
-.row p,
-.details section {
-  font-size: 16px;
-}
+
 @media (max-width: 809px) {
-  .track {
-    --gap: 14px;
+  .book {
+    --inset: clamp(18px, 5vw, 32px);
+    grid-template-columns: 1fr;
+    border-left: 4px solid var(--accent);
+    overflow: clip;
+  }
+  .contents {
+    display: none;
   }
   .heading {
-    margin-bottom: 26px;
+    margin-bottom: 20px;
   }
   .heading h2 {
-    font-size: clamp(27px, 7.8vw, 38px);
+    font-size: clamp(26px, 8vw, 40px);
   }
-  .heading button {
+  .controls button {
+    width: 40px;
+    height: 40px;
+  }
+  .controls svg {
+    width: 19px;
+  }
+  .picker {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
     font-size: 15px;
-    padding: 9px 12px;
-    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
   }
-  .row p {
+  .page {
+    min-height: 460px;
+    border-radius: var(--corner);
+    padding-block: 24px;
+  }
+  .page h3 {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .page section {
+    margin-top: 14px;
+  }
+  .page p {
     font-size: 14px;
   }
-  .row img {
-    width: 36px;
-    height: 36px;
-  }
-  .row h3 {
-    margin-top: 16px;
+  .page li {
+    padding: 5px 9px;
+    font-size: 13px;
   }
 }
 
-@media (scripting: enabled) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .leaf {
+    --turn-time: 850ms;
+    display: block;
+    position: absolute;
+    inset: 0 0 0 50%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    animation: turn var(--turn-time) cubic-bezier(0.35, 0.05, 0.35, 1) both;
+    pointer-events: none;
+  }
+  .leaf[data-backwards="true"] {
+    animation-direction: reverse;
+  }
+  .leaf > * {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+  .leaf .contents {
+    transform: rotateY(180deg);
+  }
+  .leaf > *::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, #0003);
+    animation: shade var(--turn-time) ease-in-out;
+  }
+  @media (max-width: 809px) {
+    .leaf {
+      left: 0;
+    }
+  }
+}
+@keyframes turn {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-180deg); }
+}
+@keyframes shade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@media (max-height: 800px) {
+  .heading {
+    margin-bottom: 16px;
+  }
+  .heading h2 {
+    font-size: clamp(26px, 6vw, 46px);
+  }
+  .page,
+  .contents {
+    padding-block: 18px;
+  }
+  .page {
+    min-height: 0;
+  }
+  .page p,
+  .page h3 {
+    margin-top: 8px;
+  }
+  .page p,
+  .page h4 {
+    font-size: 13px;
+  }
+  .page section {
+    margin-top: 10px;
+  }
+  .page h4 {
+    margin-bottom: 5px;
+  }
+  .page li {
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 650px) {
   .track {
-    padding: 0;
-    height: 205svh;
+    height: calc(100svh + clamp(1540px, 210svh, 2240px));
   }
   .stage {
     position: sticky;
     top: 0;
     height: 100svh;
+    padding-block: 56px 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: 48px;
-    overflow: clip;
   }
-  .rows {
-    container-type: inline-size;
-    width: 100%;
-    max-width: 1560px;
-    padding: 0;
-    overflow: clip;
-    mask-image: linear-gradient(90deg, transparent, black var(--pad), black calc(100% - var(--pad)), transparent);
-  }
-  .row {
-    display: flex;
-    width: max-content;
-    padding-inline: max(var(--pad), (100cqw - 1120px) / 2);
-  }
-  .row:first-child {
-    flex-direction: row-reverse;
-  }
-  .row li {
-    width: clamp(300px, 30cqw, 360px);
-  }
-  @media (max-width: 809px) {
-    .track {
-      height: 255svh;
-    }
-    .row li {
-      width: min(100cqw - 2 * var(--pad), 320px);
-    }
-  }
-  @media (max-height: 780px) {
-    .heading {
-      margin-bottom: 24px;
-    }
-    .row li {
-      padding: 20px 24px;
-    }
-    .row img {
-      width: 34px;
-      height: 34px;
-    }
-    .row h3 {
-      margin: 12px 0 8px;
-    }
-    .row p {
-      font-size: 14px;
-    }
+  .book {
+    min-height: clamp(430px, 61svh, 590px);
   }
 }
 
-@media (prefers-reduced-motion: reduce), (max-height: 659px), (scripting: none) {
-  .row {
-    transform: none !important;
+@media (scripting: none), print {
+  .contents,
+  .controls,
+  .picker {
+    display: none;
   }
-}
-
-.details {
-  width: min(640px, 92vw);
-  max-height: 84svh;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink);
-  background: var(--paper);
-}
-.details::backdrop {
-  background: #0a0a10a6;
-  backdrop-filter: blur(5px);
-}
-:global(html):has(.details[open]) {
-  overflow: hidden;
-}
-.details > div {
-  padding: 0 clamp(20px, 4vw, 36px) 32px;
-}
-.details header {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  padding-block: 18px;
-}
-.details button {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  background: var(--layer);
-  border-radius: 50%;
-}
-.details section {
-  margin-top: 20px;
-}
-.details h4 {
-  margin: 0 0 5px;
-  font-weight: 550;
+  .book,
+  .pages {
+    display: block;
+  }
+  .pages > [data-current] {
+    visibility: visible;
+    break-inside: avoid;
+  }
 }

@@ -18,6 +18,18 @@ import {
 import type Lenis from "lenis";
 
 let anchorScrollUntil = 0;
+let engine: Lenis | undefined;
+
+// Keep the root scroll engine in sync when a section moves to a discrete position.
+export function scrollImmediately(top: number) {
+  anchorScrollUntil = 0;
+  if (engine) {
+    engine.reset();
+    engine.scrollTo(top, { immediate: true });
+  } else {
+    window.scrollTo({ top, behavior: "instant" });
+  }
+}
 
 function lockScrollSpy(ms = 1300) {
   anchorScrollUntil = Date.now() + ms;
@@ -27,7 +39,6 @@ export function ScrollEngine() {
   const path = usePathname();
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)");
-    let engine: Lenis | undefined;
     let disposed = false;
     async function sync() {
       engine?.destroy();
@@ -76,6 +87,7 @@ export function ScrollEngine() {
     return () => {
       disposed = true;
       engine?.destroy();
+      engine = undefined;
       preference.removeEventListener("change", sync);
       document.removeEventListener("click", onClick);
       window.removeEventListener("wheel", unlock);
