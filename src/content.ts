@@ -113,6 +113,21 @@ export const skills = [
   ["AI tools", "Claude Code, Codex, Antigravity and Cursor."],
 ];
 
+export const skillRows = [
+  [
+    ["Flutter", "flutter", "I build Android and iOS apps from one codebase, with native support for scanners and printers."],
+    ["Node.js", "nodejs", "I build REST APIs with Express and process orders and payments in background jobs."],
+    ["MongoDB", "mongodb", "I model data with Mongoose and tune indexes to speed up searches and product pages."],
+    ["Docker", "docker", "I package backend services in containers so they run consistently from development to production."],
+  ],
+  [
+    ["AWS", "amazonwebservices", "I run backend services on EC2 and use S3 for secure file uploads and storage."],
+    ["Dart", "dart", "I use isolates to process RFID scans while keeping the app responsive."],
+    ["Redis", "redis", "I cache frequently requested data and use BullMQ to queue work that can run in the background."],
+    ["PostgreSQL", "postgresql", "I design relational tables and write SQL queries for reports and automated workflows."],
+  ],
+] as const;
+
 export type Story = {
   slug: string;
   title: string;

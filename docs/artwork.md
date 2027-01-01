@@ -1,5 +1,9 @@
 # Portfolio artwork
 
+## Technical skills
+
+The skill cards use the existing Flutter logo and seven local SVGs from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0/icons). The license is in `public/images/skills/devicon-license.txt`.
+
 ## Published package
 
 The sign-in illustration uses the [Microsoft Entra ID icon](https://commons.wikimedia.org/wiki/File:Microsoft_Entra_ID_color_icon.svg) and the [Flutter logo from Devicon](https://github.com/devicons/devicon/blob/master/icons/flutter/flutter-original.svg). Both SVGs are stored locally. The wave paths and animation are part of the portfolio.

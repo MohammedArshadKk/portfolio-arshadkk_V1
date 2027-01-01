@@ -91,7 +91,7 @@ const links = [
   ["/projects", "Projects"],
 ];
 
-const HOME_SECTIONS: readonly string[] = ["about", "package", "projects", "contact"];
+const HOME_SECTIONS: readonly string[] = ["about", "package", "projects", "skills", "contact"];
 const ABOUT_SECTIONS: readonly string[] = ["contact"];
 
 export function Navigation() {

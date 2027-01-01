@@ -1,7 +1,7 @@
 import { Contact, Featured, Intro, Journal, Lead } from "@/components/sections";
 import { PublishedPackage } from "@/components/published-package";
-import { Accordion, Counter } from "@/components/interaction";
-import { skills } from "@/content";
+import { Counter } from "@/components/interaction";
+import { SkillShowcase } from "@/components/skill-showcase";
 import { Blocks, Radio, Smartphone, Zap } from "lucide-react";
 
 export default function Home() {
@@ -10,6 +10,7 @@ export default function Home() {
       <Intro />
       <PublishedPackage />
       <Featured />
+      <SkillShowcase />
       <section className="frame block">
         <Lead title="Engineering impact" />
         <div className="proof">
@@ -54,13 +55,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </section>
-      <section className="frame block faq">
-        <Lead
-          title="Technical skills"
-          text="The languages, tools and platforms I use across backend, mobile and web development."
-        />
-        <Accordion rows={skills} />
       </section>
       <Journal />
       <Contact />
