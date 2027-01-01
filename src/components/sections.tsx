@@ -95,8 +95,8 @@ function AboutChapter() {
             Years of experience
           </div>
           <div>
-            <Counter value={projects.length} />
-            Key projects
+            <Counter value={50} suffix="+" />
+            Projects worked on
           </div>
           <div>
             <Counter value={1} />
