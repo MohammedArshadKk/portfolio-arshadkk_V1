@@ -1,5 +1,5 @@
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from "lucide-react";
-import { education, job } from "@/content";
+import { education, job, profile } from "@/content";
 import styles from "./career.module.css";
 
 export function Career() {
@@ -14,7 +14,7 @@ export function Career() {
           <h3>{job.title}</h3>
           <p className={styles.company}>{job.company}</p>
           <p>{job.focus}</p>
-          <a className="pill" href="/mohammed-arshad-kk-resume.pdf" target="_blank" rel="noreferrer">
+          <a className="pill" href={profile.resume} target="_blank" rel="noopener noreferrer">
             View résumé <ArrowUpRight size={18} aria-hidden />
           </a>
         </header>

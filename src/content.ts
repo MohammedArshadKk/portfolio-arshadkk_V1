@@ -6,6 +6,7 @@ export const profile = {
   github: "https://github.com/MohammedArshadKk",
   linkedin: "https://www.linkedin.com/in/arshad-kk1",
   leetcode: "https://leetcode.com/u/arshad_kk/",
+  resume: "https://drive.google.com/file/d/1nMeiIhH0AeFVQD-IzkkxrOasLQdRK89M/view?usp=drive_link",
   intro: "I work backward from your goal, pinpoint the problem, then design and build the system end to end.",
   bio: "I’m Arshad, a software engineer driven by curiosity. I like to understand how people work, why they do things a certain way, and what could be simpler.",
   stack: "For the past two years, I’ve built software products end to end, from Flutter interfaces to Node.js APIs. I use PostgreSQL and MongoDB for data, WebSockets for real-time updates, and Docker to deploy on AWS.",

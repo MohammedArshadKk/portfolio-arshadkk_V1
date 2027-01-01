@@ -108,7 +108,7 @@ function AboutChapter() {
           <a className="pill" href="#experience">
             My experience <MoveDown size={18} aria-hidden />
           </a>
-          <a className="pill" href="/mohammed-arshad-kk-resume.pdf" target="_blank" rel="noreferrer">
+          <a className="pill" href={profile.resume} target="_blank" rel="noopener noreferrer">
             View résumé <ArrowUpRight size={19} />
           </a>
         </div>
