@@ -48,6 +48,22 @@ Landscape 3:2 full-bleed cinematic editorial architecture photograph, an ultramo
 
 Landscape 3:2 dark-studio product photograph (`1248 × 832`) for the Trolley Inventory Management System (TIMS) project at Bengaluru International Airport (BIAL). Empty deep slate-teal charcoal left half (`#07141c`) for overlay copy; right half features a Chainway-style rugged gun-grip Android UHF RFID reader displaying the TIMS trolley dashboard (`1,240` in `Terminal 1`, `Count`, `Missing`, `Maintenance`) with out-of-focus brushed stainless-steel airport luggage trolleys receding in the background.
 
+## public/images/mattermost-platform.webp
+
+Landscape 3:2 dark indigo-navy studio product photograph (`1248 × 832`) for the customized Mattermost team collaboration platform. Features a dark aluminum laptop displaying a `Team Chat` workspace (channel list, folder tree, `Doc Canvas`, and `Workflows` pill badge) beside an upright smartphone displaying an active WebRTC `Team Call` screen under cobalt-indigo rim lighting.
+
+## public/images/rfid-direction.webp
+
+Landscape 3:2 dark obsidian-slate architectural photograph (`1248 × 832`) for the RFID vehicle direction detection backend. Shows a sleek matte-dark sedan approaching a brushed-steel automated parking barrier arm beneath an overhead UHF RFID panel antenna emitting subtle emerald-to-amber directional signal arcs toward the windshield tag.
+
+## public/images/vpms-valet.webp
+
+Landscape 3:2 dark emerald-charcoal studio product photograph (`1248 × 832`) for the Valet Parking Management System (VPMS). Features two angled smartphones on a dark slate plinth—the Customer `Valet Pass` app (QR code ticket, `Ready in 4 min`, `Sedan • Bay 14`) and the Valet `Handover` app (four-side vehicle checklist with checkmarks and `Verified` button)—with a matte-black car key fob resting in front.
+
+## public/images/hub-spoke.webp
+
+Landscape 3:2 dark forest-slate studio product photograph (`1248 × 832`) for Schneider Electric’s Hub & Spoke QR tracking apps. Features an unbranded rugged thermal barcode printer feeding a `CR-4082` QR label, a docked handheld QR scanner, and a landscape tablet showing `Hub · Dispatched` → `Spoke · Assembly` under subtle emerald-green rim lighting.
+
 ## public/images/airport.webp
 
 Landscape 3:2 full-bleed editorial travel photograph. Sculptural rows of silver luggage trolleys inside an expansive modern airport terminal overlooking the nose of a blurry airplane out of a panoramic glass wall. Stylized architectural composition, graphic repetition of steel curves, beautiful slanting light with long dark shadows on the glossy floor, brilliant pale blue sky, atmospheric steel blue hues, a few commuters in motion blur, cool white silver highlights, high-end cinematic commercial shot. No logos, no text, no overlay.
